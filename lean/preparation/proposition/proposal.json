@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every integer $d\\ge 2$",
+      "id": "dimension",
+      "lean_fragment": "∀ d : ℕ, 2 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite projective plane is a finite incidence structure of points and lines.",
+      "id": "finite-incidence",
+      "lean_fragment": "let planeSize := d * d + d + 1\n  ∃ incident : Fin planeSize → Fin planeSize → Prop,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Any two distinct points lie on a unique common line",
+      "id": "unique-line",
+      "lean_fragment": "∀ (p q : Fin planeSize), p ≠ q →\n      ∃! line : Fin planeSize, incident p line ∧ incident q line",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any two distinct lines meet at a unique point",
+      "id": "unique-point",
+      "lean_fragment": "∀ (line other : Fin planeSize), line ≠ other →\n      ∃! p : Fin planeSize, incident p line ∧ incident p other",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are four points no three of which lie on a common line. In order $d$ each line has $d+1$ points.",
+      "id": "line-size-and-quadrangle",
+      "lean_fragment": "∀ line : Fin planeSize,\n      Nonempty (Fin (d + 1) ≃ {p : Fin planeSize // incident p line})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $\\mathbb{C}^d$ use the standard Hermitian inner product.",
+      "id": "hermitian-inner-product",
+      "lean_fragment": "let inner (u v : Fin d → ℂ) : ℂ :=\n      Finset.univ.sum (fun r : Fin d => star (u r) * v r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "complete set of $d+1$ pairwise mutually unbiased orthonormal bases",
+      "id": "complete-family",
+      "lean_fragment": "∃ bases : Fin (d + 1) → Fin d → Fin d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "orthonormal bases",
+      "id": "orthonormal-bases",
+      "lean_fragment": "∀ (b : Fin (d + 1)) (i j : Fin d),\n      inner (bases b i) (bases b j) = (if i = j then (1 : ℂ) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bases $B$ and $B'$ are mutually unbiased if $|\\langle u,v\\rangle|^2=1/d$ for every $u\\in B$ and $v\\in B'$.",
+      "id": "cross-basis-unbiasedness",
+      "lean_fragment": "∀ (b c : Fin (d + 1)), b ≠ c → ∀ i j : Fin d,\n      Complex.normSq (inner (bases b i) (bases c j)) = (1 : ℝ) / (d : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite projective plane of order $d$ does not exist if and only if $\\mathbb{C}^d$ has no complete set of $d+1$ pairwise mutually unbiased orthonormal bases.",
+      "id": "nonexistence-equivalence",
+      "lean_fragment": "¬ hasProjectivePlaneOfOrder d ↔ ¬ hasCompleteMutuallyUnbiasedBases d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a876da799dab5e2f66d28b8d9199cc3e65afec71",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the equivalence for each order of at least two. It describes a projective plane by which points lie on which lines, and a complete family of bases by inner products within and across the bases.",
+      "credit": "Metod Saniga, Michel Planat and Haret Rosu proposed the connection in 2004. Daniel McNulty and Stefan Weigert restated it as Conjecture C.1 in their review and credited the original paper.",
+      "motivation": "Finite projective planes and complete families of mutually unbiased bases both exist in prime power orders. The conjecture asks whether they exist in exactly the same orders, linking finite incidence geometry with complementary measurements.",
+      "statement": "Prove or disprove that the following equivalence holds for every integer $d\\ge 2$. A finite projective plane of order $d$ does not exist if and only if $\\mathbb{C}^d$ has no complete set of $d+1$ pairwise mutually unbiased orthonormal bases.",
+      "title": "The Saniga–Planat–Rosu conjecture on finite projective planes and complete mutually unbiased bases"
+    },
+    "zh": {
+      "contribution": "Lean 陈述对每个至少为二的阶数表述这项等价关系。射影平面由点与线的关联给出，完备互无偏基族由组内和组间的内积条件给出。",
+      "credit": "Metod Saniga、Michel Planat 和 Haret Rosu 于二〇〇四年提出这一联系。Daniel McNulty 与 Stefan Weigert 在综述的猜想 C.1 重述该命题，并引述提出猜想的论文。",
+      "motivation": "在素数幂阶，有限射影平面和完备互无偏基族都存在。这个猜想把有限关联几何与互补测量联系起来，询问两类对象是否恰好在相同阶数存在。",
+      "statement": "证明或否证以下等价关系对每个整数 $d\\ge 2$ 成立。不存在 $d$ 阶有限射影平面，当且仅当 $\\mathbb{C}^d$ 中不存在由 $d+1$ 组两两互无偏的正交归一基组成的完备基族。",
+      "title": "Saniga、Planat 和 Rosu 关于有限射影平面与完备互无偏基的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-231632-21F8-ProjectivePlanesAndCompleteMutuallyUnbiasedBases",
+  "review_scope": {
+    "boundary_cases": "d = 2 时使用七点七线、每线三点的 Fano 平面及三组二维互无偏基。d = 0、1 由外层前提排除。同点和同线不触发唯一连线或交点要求，同基只受 Gram 条件约束。",
+    "correspondence": {
+      "conclusion": "在每个适用的 d 上，d 阶有限射影平面不存在，当且仅当 ℂᵈ 中没有达到 d+1 组的互无偏正交归一基族。冻结题面要求证明或否证这一全称双条件。",
+      "correspondence": "Target 以两个有限标签集合和关联谓词表示平面。共同线长与标签基数使四点公理在 d ≥ 2 时成立。复数组的 Gram 条件给出每组的正交归一基，跨组条件给出定义 1.1 的平方重叠。最后两行直接写出同阶、同维的两项非存在性等价。 https://github.com/lean4human/L4H-20261214-231632-21F8-ProjectivePlanesAndCompleteMutuallyUnbiasedBases/blob/a876da799dab5e2f66d28b8d9199cc3e65afec71/lean/targets/proposition/Target.lean#L3 https://github.com/lean4human/L4H-20261214-231632-21F8-ProjectivePlanesAndCompleteMutuallyUnbiasedBases/blob/a876da799dab5e2f66d28b8d9199cc3e65afec71/lean/targets/proposition/Target.lean#L13 https://github.com/lean4human/L4H-20261214-231632-21F8-ProjectivePlanesAndCompleteMutuallyUnbiasedBases/blob/a876da799dab5e2f66d28b8d9199cc3e65afec71/lean/targets/proposition/Target.lean#L23",
+      "definitions": "有限射影平面由点、线和关联关系组成，满足不同点唯一连线、不同线唯一交点以及四点无三共线，同阶 d 的每条线有 d+1 个点。标准 Hermitian 内积下，完备互无偏基族有 d+1 个正交归一基，不同基的任意向量对的重叠平方模均为 1/d。 https://github.com/lean4human/L4H-20261214-231632-21F8-ProjectivePlanesAndCompleteMutuallyUnbiasedBases/blob/a876da799dab5e2f66d28b8d9199cc3e65afec71/README.md#L13 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=99 https://arxiv.org/pdf/2410.23997v2#page=103",
+      "hypotheses": "d 是至少为二的整数，同一个 d 用作平面阶和复维数。两个存在谓词各自在固定 d 上量化任意关联关系和任意复坐标的基族。",
+      "reviewer": "site-review-RK_k9p6l8r9o8DvR81Ip1Pr5Y2vWVme5jJb7taEtjP4",
+      "scope": "对象是修订 1 的 C.1。附录 C 的仿射平面背景通过删一条线得到同阶仿射平面，通过给每个平行类添无穷远点并添无穷远线反向恢复。六维 Problem 10.1 对应 d = 6 的特例，Problem 10.2 涉及四组。Conjecture 1.1 比较完备基族与素数幂条件。 https://arxiv.org/pdf/2410.23997v2#page=4 https://arxiv.org/pdf/2410.23997v2#page=78 https://arxiv.org/pdf/2410.23997v2#page=99 https://arxiv.org/pdf/2410.23997v2#page=103",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 的综述 arXiv:2410.23997v2 附录 C，印刷页及 PDF 页 103，Conjecture C.1。恢复排版断行后原句为 “The non-existence of a projective plane of order d implies that there are fewer than (d + 1) MU bases in the corresponding Hilbert space ℂᵈ, and vice versa.” 紧邻的引文 [326] 指向 Saniga、Planat 与 Rosu 的 2004 年论文。 https://arxiv.org/pdf/2410.23997v2#page=103 https://arxiv.org/pdf/2410.23997v2#page=93 https://doi.org/10.1088/1464-4266/6/9/L01"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Fin、有限求和、带唯一性的存在量词、子类型双射、复共轭及复数平方模。定义对应的审计依赖有限射影平面的基数计数、有限维正交族张成性以及完备互无偏基的维数上界。",
+    "domains": "平面侧允许任意有限射影平面。向量侧为整个复坐标空间，所有基及向量指标均取满各自的 Fin 集合，平方模及倒数位于实数域。",
+    "nonvacuity": "有限域上的射影几何及综述中的互无偏基构造给出全部素数幂阶的两侧见证。d = 6 的平面侧由 Bruck–Ryser 排除，完整六维基族即该阶仍须决定的另一侧。 https://arxiv.org/pdf/2410.23997v2#page=3 https://arxiv.org/pdf/2410.23997v2#page=99 https://arxiv.org/pdf/2410.23997v2#page=103",
+    "preparer": "site-publication-a876da799dab5e2f66d28b8d9199cc3e65afec71",
+    "reviewer": "site-review-RK_k9p6l8r9o8DvR81Ip1Pr5Y2vWVme5jJb7taEtjP4",
+    "source_sha256": "5c236df774aa90933bf4207a596836db59a7d7e1b2cac5a70cc1696c71a88ba9",
+    "target_digest": "c7829852d9cb78974431573dab2fc78e880dee453bc1d9cf97068814f07f2890"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Metod Saniga",
+      "Michel Planat",
+      "Haret Rosu"
+    ],
+    "locator": "Appendix C, Conjecture C dot One on page one hundred three of version two of the McNulty and Weigert review. The original source is reference three hundred twenty-six on page ninety-three.",
+    "path": "README.md",
+    "prior_credit": "Metod Saniga, Michel Planat and Haret Rosu proposed the connection in their 2004 paper. Daniel McNulty and Stefan Weigert restated the conjecture and credited that paper. The review discusses the finite field constructions that establish both existences in prime-power orders.",
+    "revision": "a876da799dab5e2f66d28b8d9199cc3e65afec71",
+    "sha256": "5c236df774aa90933bf4207a596836db59a7d7e1b2cac5a70cc1696c71a88ba9"
+  },
+  "source_digest": "5c236df774aa90933bf4207a596836db59a7d7e1b2cac5a70cc1696c71a88ba9",
+  "sources": {
+    "README.md": {
+      "sha256": "5c236df774aa90933bf4207a596836db59a7d7e1b2cac5a70cc1696c71a88ba9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hasProjectivePlaneOfOrder (d : ℕ) : Prop :=\n  let planeSize := d * d + d + 1\n  ∃ incident : Fin planeSize → Fin planeSize → Prop,\n    (∀ (p q : Fin planeSize), p ≠ q →\n      ∃! line : Fin planeSize, incident p line ∧ incident q line) ∧\n    (∀ (line other : Fin planeSize), line ≠ other →\n      ∃! p : Fin planeSize, incident p line ∧ incident p other) ∧\n    (∀ line : Fin planeSize,\n      Nonempty (Fin (d + 1) ≃ {p : Fin planeSize // incident p line}))\n\ndef hasCompleteMutuallyUnbiasedBases (d : ℕ) : Prop :=\n  ∃ bases : Fin (d + 1) → Fin d → Fin d → ℂ,\n    let inner (u v : Fin d → ℂ) : ℂ :=\n      Finset.univ.sum (fun r : Fin d => star (u r) * v r)\n    (∀ (b : Fin (d + 1)) (i j : Fin d),\n      inner (bases b i) (bases b j) = (if i = j then (1 : ℂ) else 0)) ∧\n    (∀ (b c : Fin (d + 1)), b ≠ c → ∀ i j : Fin d,\n      Complex.normSq (inner (bases b i) (bases c j)) = (1 : ℝ) / (d : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    (¬ hasProjectivePlaneOfOrder d ↔ ¬ hasCompleteMutuallyUnbiasedBases d)\n",
+    "state": "preparing",
+    "target_digest": "c7829852d9cb78974431573dab2fc78e880dee453bc1d9cf97068814f07f2890"
+  },
+  "target_id": "proposition"
+}
