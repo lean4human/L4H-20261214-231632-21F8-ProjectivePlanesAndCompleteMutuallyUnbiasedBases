@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-231632-21F8-ProjectivePlanesAndCompleteMutuallyUnbiasedBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c7829852d9cb78974431573dab2fc78e880dee453bc1d9cf97068814f07f2890",
+      "source": {
+        "revision": "a876da799dab5e2f66d28b8d9199cc3e65afec71",
+        "path": "README.md",
+        "sha256": "5c236df774aa90933bf4207a596836db59a7d7e1b2cac5a70cc1696c71a88ba9",
+        "authors": [
+          "Metod Saniga",
+          "Michel Planat",
+          "Haret Rosu"
+        ],
+        "locator": "Appendix C, Conjecture C dot One on page one hundred three of version two of the McNulty and Weigert review. The original source is reference three hundred twenty-six on page ninety-three.",
+        "prior_credit": "Metod Saniga, Michel Planat and Haret Rosu proposed the connection in their 2004 paper. Daniel McNulty and Stefan Weigert restated the conjecture and credited that paper. The review discusses the finite field constructions that establish both existences in prime-power orders."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that the following equivalence holds for every integer $d\\ge 2$. A finite projective plane of order $d$ does not exist if and only if $\\mathbb{C}^d$ has no complete set of $d+1$ pairwise mutually unbiased orthonormal bases.",
+          "title": "The Saniga–Planat–Rosu conjecture on finite projective planes and complete mutually unbiased bases",
+          "value": "A resolution would determine whether a finite projective plane and a full family of mutually unbiased bases exist in exactly the same orders and complex dimensions."
+        },
+        "zh": {
+          "statement": "证明或否证以下等价关系对每个整数 $d\\ge 2$ 成立。不存在 $d$ 阶有限射影平面，当且仅当 $\\mathbb{C}^d$ 中不存在由 $d+1$ 组两两互无偏的正交归一基组成的完备基族。",
+          "title": "Saniga、Planat 和 Rosu 关于有限射影平面与完备互无偏基的猜想",
+          "value": "解答将确定有限射影平面的存在性是否与相同复维数中完备互无偏基族的存在性一致。"
+        }
+      }
+    }
+  }
 }
